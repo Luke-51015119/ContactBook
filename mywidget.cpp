@@ -3,8 +3,9 @@
 
 #include <QFile>
 #include <QDebug>
+#include <QFileDialog>
 
-QString mFilename = "C:/Users/jack9/OneDrive/桌面/EX/0.txt"; //存檔路徑
+QString mFilename = "C:/Users/jack9/OneDrive/桌面/HW7/0.txt"; //存檔路徑
 void Write (QString Filename, QString str){
     QFile mFile (Filename); //宣告QFile函數
     //寫入檔案判斷
@@ -67,6 +68,32 @@ void MyWidget::on_pushButton_2_clicked()
     //呼叫Write
 }
 
+void MyWidget::on_pushButton_3_clicked()
+{
+    QString filename = QFileDialog::getSaveFileName(
+        this,
+        "匯出資料",
+        "資料.csv",
+        "CSV files (*.csv);;Text files (*.txt)"
+        );
+
+    if (filename.isEmpty()) {
+        return; // 使用者按取消
+    }
+
+    QString saveContent = "";
+    for (int i = 0; i < ui->tableWidget->rowCount(); i++) {
+        for (int j = 0; j < ui->tableWidget->columnCount(); j++) {
+            QTableWidgetItem *item = ui->tableWidget->item(i, j);
+            saveContent += (item ? item->text() : "") + ",";
+        }
+        saveContent += "\n";
+    }
+
+    Write(filename, saveContent);
+
+    qDebug() << "已匯入到：" << filename;
+}
 
 void MyWidget::on_pushButton_4_clicked()
 {
